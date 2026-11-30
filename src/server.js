@@ -10,8 +10,9 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {z} from 'zod';
 import {pool,migrate} from './db.js';
-app.set('trust proxy', 1);
+
 const app=express(),__dirname=path.dirname(fileURLToPath(import.meta.url));
+app.set('trust proxy', 1);
 const secret=process.env.JWT_SECRET;
 if(!secret||secret.length<32) throw new Error('JWT_SECRET must be at least 32 characters');
 app.use(helmet({contentSecurityPolicy:false}));
